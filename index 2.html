@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Website de ejemplos de asincronía</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .box { border: 1px solid #ccc; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        button { cursor: pointer; padding: 8px 15px; }
+    </style>
+</head>
+<body>
+
+    <h1>Async/Await</h1>
+    <h2> Lozano Liborio José Joel</h2>
+
+    <div class="box">
+        <h3>Ejemplo 1: setTimeout (Async/Await)</h3>
+        <button onclick="ejecutarEj1()">Ejecuta Ej. 1</button>
+        <p id="text_id_1">Esperando ejecución...</p>
+    </div>
+
+    <div class="box">
+        <h3>Ejemplo 2: Consulta API (Async/Await)</h3>
+        <button onclick="ejecutarEj2()">Leer api-datos</button>
+        <div id="text_id_2">Los datos aparecerán aquí.</div>
+    </div>
+
+    <script>
+    
+        const esperar = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+        async function ejecutarEj1() {
+            const display = document.getElementById('text_id_1');
+            
+            console.log("Ejecutando Ej. 1");
+            display.innerHTML = "Iniciando programa...";
+
+            
+            await esperar(2000); 
+
+            console.log("Asíncrono llegó");
+            display.innerHTML = "Fin del programa - ¡Asíncrono llegó!";
+        }
+
+
+        
+        async function ejecutarEj2() {
+            const display = document.getElementById('text_id_2');
+            display.innerHTML = "Cargando datos...";
+
+            try {
+                
+                const respuesta = await fetch('https://jsonplaceholder.typicode.com/posts/1');
+                
+                if (!respuesta.ok) throw new Error("Error en la red");
+
+                const datos = await respuesta.json();
+
+                
+                console.log("Ejecutando Ej. 2:", datos);
+
+                
+                display.innerHTML = `
+                    <strong>Título:</strong> ${datos.title} <br>
+                    <strong>Contenido:</strong> ${datos.body}
+                `;
+            } catch (error) {
+                display.innerHTML = "Error al obtener datos: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
